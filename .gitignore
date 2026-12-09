@@ -1,0 +1,30 @@
+﻿# =============================================================
+# Supply Chain Risk & Performance Dashboard — .gitignore
+# =============================================================
+
+# Virtual environment (recreatable via requirements.txt)
+.venv/
+
+# Raw source data — large files, not committed to Git
+# Document the download source in README.md instead
+data/raw/*.csv
+
+# Processed data — large intermediate CSV reproducible from scripts/02_cleaning.py
+data/processed/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+
+# OS-generated clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor/IDE settings
+.vscode/
+*.code-workspace
+.idea/

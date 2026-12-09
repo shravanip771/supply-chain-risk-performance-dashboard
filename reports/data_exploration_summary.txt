@@ -1,0 +1,697 @@
+======================================================================
+  Supply Chain Risk & Performance Analytics Dashboard
+  Stage 2 — Script 01: Data Exploration & Profiling
+  Run timestamp : 2026-10-30 00:09:26
+  Project root  : C:\Users\Dell\Desktop\Supply Chain Risk & Performance Dashboard
+======================================================================
+
+======================================================================
+  LOADING DATASETS
+======================================================================
+  Loaded  : DataCoSupplyChainDataset.csv
+  Encoding: cp1252  ✓
+  Loaded  : DescriptionDataCoSupplyChain.csv
+  Encoding: utf-8-sig  ✓
+
+======================================================================
+  SECTION A — BASIC DIMENSIONS
+======================================================================
+  Rows    : 180,519
+  Columns : 53
+
+--- All column names ---
+    1. Type
+    2. Days for shipping (real)
+    3. Days for shipment (scheduled)
+    4. Benefit per order
+    5. Sales per customer
+    6. Delivery Status
+    7. Late_delivery_risk
+    8. Category Id
+    9. Category Name
+   10. Customer City
+   11. Customer Country
+   12. Customer Email
+   13. Customer Fname
+   14. Customer Id
+   15. Customer Lname
+   16. Customer Password
+   17. Customer Segment
+   18. Customer State
+   19. Customer Street
+   20. Customer Zipcode
+   21. Department Id
+   22. Department Name
+   23. Latitude
+   24. Longitude
+   25. Market
+   26. Order City
+   27. Order Country
+   28. Order Customer Id
+   29. order date (DateOrders)
+   30. Order Id
+   31. Order Item Cardprod Id
+   32. Order Item Discount
+   33. Order Item Discount Rate
+   34. Order Item Id
+   35. Order Item Product Price
+   36. Order Item Profit Ratio
+   37. Order Item Quantity
+   38. Sales
+   39. Order Item Total
+   40. Order Profit Per Order
+   41. Order Region
+   42. Order State
+   43. Order Status
+   44. Order Zipcode
+   45. Product Card Id
+   46. Product Category Id
+   47. Product Description
+   48. Product Image
+   49. Product Name
+   50. Product Price
+   51. Product Status
+   52. shipping date (DateOrders)
+   53. Shipping Mode
+
+======================================================================
+  SECTION B — COLUMN DATA TYPES
+======================================================================
+  Column                                         dtype
+  ---------------------------------------------  ---------------
+  Type                                           str
+  Days for shipping (real)                       int64
+  Days for shipment (scheduled)                  int64
+  Benefit per order                              float64
+  Sales per customer                             float64
+  Delivery Status                                str
+  Late_delivery_risk                             int64
+  Category Id                                    int64
+  Category Name                                  str
+  Customer City                                  str
+  Customer Country                               str
+  Customer Email                                 str
+  Customer Fname                                 str
+  Customer Id                                    int64
+  Customer Lname                                 str
+  Customer Password                              str
+  Customer Segment                               str
+  Customer State                                 str
+  Customer Street                                str
+  Customer Zipcode                               float64
+  Department Id                                  int64
+  Department Name                                str
+  Latitude                                       float64
+  Longitude                                      float64
+  Market                                         str
+  Order City                                     str
+  Order Country                                  str
+  Order Customer Id                              int64
+  order date (DateOrders)                        str
+  Order Id                                       int64
+  Order Item Cardprod Id                         int64
+  Order Item Discount                            float64
+  Order Item Discount Rate                       float64
+  Order Item Id                                  int64
+  Order Item Product Price                       float64
+  Order Item Profit Ratio                        float64
+  Order Item Quantity                            int64
+  Sales                                          float64
+  Order Item Total                               float64
+  Order Profit Per Order                         float64
+  Order Region                                   str
+  Order State                                    str
+  Order Status                                   str
+  Order Zipcode                                  float64
+  Product Card Id                                int64
+  Product Category Id                            int64
+  Product Description                            float64
+  Product Image                                  str
+  Product Name                                   str
+  Product Price                                  float64
+  Product Status                                 int64
+  shipping date (DateOrders)                     str
+  Shipping Mode                                  str
+
+======================================================================
+  SECTION C — MISSING VALUES
+======================================================================
+  4 column(s) have missing values:
+
+  Column                                         Missing Count   Missing %
+  ---------------------------------------------  -------------  ----------
+  Product Description                                  180,519     100.00%
+  Order Zipcode                                        155,679      86.24%
+  Customer Zipcode                                           3       0.00%
+  Customer Lname                                             8       0.00%
+
+======================================================================
+  SECTION D — DUPLICATE ROWS
+======================================================================
+  Exact duplicate rows : 0
+  No exact duplicates detected.
+
+======================================================================
+  SECTION E — NUMERICAL COLUMN SUMMARY
+======================================================================
+  29 numerical column(s) detected.
+
+  Column                                           count         mean          std        min        50%        max
+  -------------------------------------------------------------------------------------------------------------
+  Days for shipping (real)                        180519       3.4977       1.6237     0.0000     3.0000     6.0000
+  Days for shipment (scheduled)                   180519       2.9318       1.3744     0.0000     4.0000     4.0000
+  Benefit per order                               180519      21.9750     104.4335 -4274.9800    31.5200   911.8000
+  Sales per customer                              180519     183.1076     120.0437     7.4900   163.9900  1939.9900
+  Late_delivery_risk                              180519       0.5483       0.4977     0.0000     1.0000     1.0000
+  Category Id                                     180519      31.8515      15.6401     2.0000    29.0000    76.0000
+  Customer Id                                     180519    6691.3795    4162.9181     1.0000  6457.0000 20757.0000
+  Customer Zipcode                                180516   35921.1269   37542.4611   603.0000 19380.0000 99205.0000
+  Department Id                                   180519       5.4435       1.6292     2.0000     5.0000    12.0000
+  Latitude                                        180519      29.7200       9.8136   -33.9376    33.1449    48.7819
+  Longitude                                       180519     -84.9157      21.4332  -158.0260   -76.8479   115.2631
+  Order Customer Id                               180519    6691.3795    4162.9181     1.0000  6457.0000 20757.0000
+  Order Id                                        180519   36221.8949   21045.3796     1.0000 36140.0000 77204.0000
+  Order Item Cardprod Id                          180519     692.5098     336.4468    19.0000   627.0000  1363.0000
+  Order Item Discount                             180519      20.6647      21.8009     0.0000    14.0000   500.0000
+  Order Item Discount Rate                        180519       0.1017       0.0704     0.0000     0.1000     0.2500
+  Order Item Id                                   180519   90260.0000   52111.4910     1.0000 90260.0000 180519.0000
+  Order Item Product Price                        180519     141.2325     139.7325     9.9900    59.9900  1999.9900
+  Order Item Profit Ratio                         180519       0.1206       0.4668    -2.7500     0.2700     0.5000
+  Order Item Quantity                             180519       2.1276       1.4535     1.0000     1.0000     5.0000
+  Sales                                           180519     203.7721     132.2731     9.9900   199.9200  1999.9900
+  Order Item Total                                180519     183.1076     120.0437     7.4900   163.9900  1939.9900
+  Order Profit Per Order                          180519      21.9750     104.4335 -4274.9800    31.5200   911.8000
+  Order Zipcode                                    24840   55426.1323   31919.2791  1040.0000 59405.0000 99301.0000
+  Product Card Id                                 180519     692.5098     336.4468    19.0000   627.0000  1363.0000
+  Product Category Id                             180519      31.8515      15.6401     2.0000    29.0000    76.0000
+  Product Description                                  0          nan          nan        nan        nan        nan
+  Product Price                                   180519     141.2325     139.7325     9.9900    59.9900  1999.9900
+  Product Status                                  180519       0.0000       0.0000     0.0000     0.0000     0.0000
+
+======================================================================
+  SECTION F — CATEGORICAL COLUMN DISTRIBUTIONS
+======================================================================
+  Columns present in the dataset and listed as candidates are shown.
+  Top 10 values shown per column.
+
+--- "Type" ---
+  Value                                        Count        %
+  ----------------------------------------  --------  -------
+  DEBIT                                       69,295   38.39%
+  TRANSFER                                    49,883   27.63%
+  PAYMENT                                     41,725   23.11%
+  CASH                                        19,616   10.87%
+
+--- "Delivery Status" ---
+  Value                                        Count        %
+  ----------------------------------------  --------  -------
+  Late delivery                               98,977   54.83%
+  Advance shipping                            41,592   23.04%
+  Shipping on time                            32,196   17.84%
+  Shipping canceled                            7,754    4.30%
+
+--- "Shipping Mode" ---
+  Value                                        Count        %
+  ----------------------------------------  --------  -------
+  Standard Class                             107,752   59.69%
+  Second Class                                35,216   19.51%
+  First Class                                 27,814   15.41%
+  Same Day                                     9,737    5.39%
+
+--- "Days for shipping (real)" ---
+  Value                                        Count        %
+  ----------------------------------------  --------  -------
+  2                                           56,618   31.36%
+  3                                           28,765   15.93%
+  6                                           28,723   15.91%
+  4                                           28,513   15.80%
+  5                                           28,163   15.60%
+  0                                            5,080    2.81%
+  1                                            4,657    2.58%
+
+--- "Days for shipment (scheduled)" ---
+  Value                                        Count        %
+  ----------------------------------------  --------  -------
+  4                                          107,752   59.69%
+  2                                           35,216   19.51%
+  1                                           27,814   15.41%
+  0                                            9,737    5.39%
+
+--- "Order Status" ---
+  Value                                        Count        %
+  ----------------------------------------  --------  -------
+  COMPLETE                                    59,491   32.96%
+  PENDING_PAYMENT                             39,832   22.07%
+  PROCESSING                                  21,902   12.13%
+  PENDING                                     20,227   11.20%
+  CLOSED                                      19,616   10.87%
+  ON_HOLD                                      9,804    5.43%
+  SUSPECTED_FRAUD                              4,062    2.25%
+  CANCELED                                     3,692    2.05%
+  PAYMENT_REVIEW                               1,893    1.05%
+
+--- "Category Name" ---
+  Value                                        Count        %
+  ----------------------------------------  --------  -------
+  Cleats                                      24,551   13.60%
+  Men's Footwear                              22,246   12.32%
+  Women's Apparel                             21,035   11.65%
+  Indoor/Outdoor Games                        19,298   10.69%
+  Fishing                                     17,325    9.60%
+  Water Sports                                15,540    8.61%
+  Camping & Hiking                            13,729    7.61%
+  Cardio Equipment                            12,487    6.92%
+  Shop By Sport                               10,984    6.08%
+  Electronics                                  3,156    1.75%
+
+--- "Department Name" ---
+  Value                                        Count        %
+  ----------------------------------------  --------  -------
+  Fan Shop                                    66,861   37.04%
+  Apparel                                     48,998   27.14%
+  Golf                                        33,220   18.40%
+  Footwear                                    14,525    8.05%
+  Outdoors                                     9,686    5.37%
+  Fitness                                      2,479    1.37%
+  Discs Shop                                   2,026    1.12%
+  Technology                                   1,465    0.81%
+  Pet Shop                                       492    0.27%
+  Book Shop                                      405    0.22%
+
+--- "Product Name" ---
+  Value                                        Count        %
+  ----------------------------------------  --------  -------
+  Perfect Fitness Perfect Rip Deck            24,515   13.58%
+  Nike Men's CJ Elite 2 TD Football Cleat     22,246   12.32%
+  Nike Men's Dri-FIT Victory Golf Polo        21,035   11.65%
+  O'Brien Men's Neoprene Life Vest            19,298   10.69%
+  Field & Stream Sportsman 16 Gun Fire Safe    17,325    9.60%
+  Pelican Sunstream 100 Kayak                 15,500    8.59%
+  Diamondback Women's Serene Classic Comfort Bi    13,729    7.61%
+  Nike Men's Free 5.0+ Running Shoe           12,169    6.74%
+  Under Armour Girls' Toddler Spine Surge Runni    10,617    5.88%
+  Fighting video games                           838    0.46%
+
+--- "Market" ---
+  Value                                        Count        %
+  ----------------------------------------  --------  -------
+  LATAM                                       51,594   28.58%
+  Europe                                      50,252   27.84%
+  Pacific Asia                                41,260   22.86%
+  USCA                                        25,799   14.29%
+  Africa                                      11,614    6.43%
+
+--- "Order Region" ---
+  Value                                        Count        %
+  ----------------------------------------  --------  -------
+  Central America                             28,341   15.70%
+  Western Europe                              27,109   15.02%
+  South America                               14,935    8.27%
+  Oceania                                     10,148    5.62%
+  Northern Europe                              9,792    5.42%
+  Southeast Asia                               9,539    5.28%
+  Southern Europe                              9,431    5.22%
+  Caribbean                                    8,318    4.61%
+  West of USA                                  7,993    4.43%
+  South Asia                                   7,731    4.28%
+
+--- "Order Country" ---
+  Value                                        Count        %
+  ----------------------------------------  --------  -------
+  Estados Unidos                              24,840   13.76%
+  Francia                                     13,222    7.32%
+  México                                      13,172    7.30%
+  Alemania                                     9,564    5.30%
+  Australia                                    8,497    4.71%
+  Brasil                                       7,987    4.42%
+  Reino Unido                                  7,302    4.05%
+  China                                        5,758    3.19%
+  Italia                                       4,989    2.76%
+  India                                        4,783    2.65%
+
+--- "Order City" ---
+  Value                                        Count        %
+  ----------------------------------------  --------  -------
+  Santo Domingo                                2,211    1.22%
+  New York City                                2,202    1.22%
+  Los Angeles                                  1,845    1.02%
+  Tegucigalpa                                  1,783    0.99%
+  Managua                                      1,682    0.93%
+  Mexico City                                  1,484    0.82%
+  Manila                                       1,381    0.77%
+  Philadelphia                                 1,302    0.72%
+  San Francisco                                1,297    0.72%
+  London                                       1,187    0.66%
+
+--- "Order State" ---
+  Value                                        Count        %
+  ----------------------------------------  --------  -------
+  Inglaterra                                   6,722    3.72%
+  California                                   4,966    2.75%
+  Isla de Francia                              4,580    2.54%
+  Renania del Norte-Westfalia                  3,303    1.83%
+  San Salvador                                 3,055    1.69%
+  Nueva York                                   2,753    1.53%
+  Distrito Federal                             2,559    1.42%
+  Texas                                        2,446    1.35%
+  Nueva Gales del Sur                          2,370    1.31%
+  Santo Domingo                                2,211    1.22%
+
+--- "Customer Segment" ---
+  Value                                        Count        %
+  ----------------------------------------  --------  -------
+  Consumer                                    93,504   51.80%
+  Corporate                                   54,789   30.35%
+  Home Office                                 32,226   17.85%
+
+--- "Customer City" ---
+  Value                                        Count        %
+  ----------------------------------------  --------  -------
+  Caguas                                      66,770   36.99%
+  Chicago                                      3,885    2.15%
+  Los Angeles                                  3,417    1.89%
+  Brooklyn                                     3,412    1.89%
+  New York                                     1,816    1.01%
+  Philadelphia                                 1,577    0.87%
+  Bronx                                        1,500    0.83%
+  San Diego                                    1,437    0.80%
+  Miami                                        1,314    0.73%
+  Houston                                      1,297    0.72%
+
+--- "Customer Country" ---
+  Value                                        Count        %
+  ----------------------------------------  --------  -------
+  EE. UU.                                    111,146   61.57%
+  Puerto Rico                                 69,373   38.43%
+
+--- "Customer State" ---
+  Value                                        Count        %
+  ----------------------------------------  --------  -------
+  PR                                          69,373   38.43%
+  CA                                          29,223   16.19%
+  NY                                          11,327    6.27%
+  TX                                           9,103    5.04%
+  IL                                           7,631    4.23%
+  FL                                           5,456    3.02%
+  OH                                           4,095    2.27%
+  PA                                           3,824    2.12%
+  MI                                           3,804    2.11%
+  NJ                                           3,191    1.77%
+
+======================================================================
+  SECTION G — DESCRIPTION FILE STRUCTURE
+======================================================================
+  Rows    : 52
+  Columns : 2
+
+--- Column names in the description file ---
+  • FIELDS
+  • DESCRIPTION
+
+--- Field definitions (each entry shown as key → value pairs) ---
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 1
+  FIELDS: Type
+  DESCRIPTION: :  Type of transaction made
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 2
+  FIELDS: Days for shipping (real)
+  DESCRIPTION: :  Actual shipping days of the purchased product
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 3
+  FIELDS: Days for shipment (scheduled)
+  DESCRIPTION: :  Days of scheduled delivery of the purchased
+               product
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 4
+  FIELDS: Benefit per order
+  DESCRIPTION: :  Earnings per order placed
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 5
+  FIELDS: Sales per customer
+  DESCRIPTION: :  Total sales per customer made per customer
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 6
+  FIELDS: Delivery Status
+  DESCRIPTION: :  Delivery status of orders: Advance shipping ,
+               Late delivery , Shipping canceled , Shipping on
+               time
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 7
+  FIELDS: Late_delivery_risk
+  DESCRIPTION: :  Categorical variable that indicates if sending
+               is late (1), it is not late (0).
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 8
+  FIELDS: Category Id
+  DESCRIPTION: :  Product category code
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 9
+  FIELDS: Category Name
+  DESCRIPTION: :  Description of the product category
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 10
+  FIELDS: Customer City
+  DESCRIPTION: :  City where the customer made the purchase
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 11
+  FIELDS: Customer Country
+  DESCRIPTION: :  Country where the customer made the purchase
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 12
+  FIELDS: Customer Email
+  DESCRIPTION: :  Customer's email
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 13
+  FIELDS: Customer Fname
+  DESCRIPTION: :  Customer name
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 14
+  FIELDS: Customer Id
+  DESCRIPTION: :  Customer ID
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 15
+  FIELDS: Customer Lname
+  DESCRIPTION: :  Customer lastname
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 16
+  FIELDS: Customer Password
+  DESCRIPTION: :  Masked customer key
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 17
+  FIELDS: Customer Segment
+  DESCRIPTION: :  Types of Customers: Consumer , Corporate , Home
+               Office
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 18
+  FIELDS: Customer State
+  DESCRIPTION: :  State to which the store where the purchase is
+               registered belongs
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 19
+  FIELDS: Customer Street
+  DESCRIPTION: :  Street to which the store where the purchase is
+               registered belongs
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 20
+  FIELDS: Customer Zipcode
+  DESCRIPTION: :  Customer Zipcode
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 21
+  FIELDS: Department Id
+  DESCRIPTION: :  Department code of store
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 22
+  FIELDS: Department Name
+  DESCRIPTION: :  Department name of store
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 23
+  FIELDS: Latitude
+  DESCRIPTION: :  Latitude corresponding to location of store
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 24
+  FIELDS: Longitude
+  DESCRIPTION: :  Longitude corresponding to location of store
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 25
+  FIELDS: Market
+  DESCRIPTION: :  Market to where the order is delivered : Africa
+               , Europe , LATAM , Pacific Asia , USCA
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 26
+  FIELDS: Order City
+  DESCRIPTION: :  Destination city of the order
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 27
+  FIELDS: Order Country
+  DESCRIPTION: :  Destination country of the order
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 28
+  FIELDS: Order Customer Id
+  DESCRIPTION: :  Customer order code
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 29
+  FIELDS: order date (DateOrders)
+  DESCRIPTION: :  Date on which the order is made
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 30
+  FIELDS: Order Id
+  DESCRIPTION: :  Order code
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 31
+  FIELDS: Order Item Cardprod Id
+  DESCRIPTION: :  Product code generated through the RFID reader
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 32
+  FIELDS: Order Item Discount
+  DESCRIPTION: :  Order item discount value
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 33
+  FIELDS: Order Item Discount Rate
+  DESCRIPTION: :  Order item discount percentage
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 34
+  FIELDS: Order Item Id
+  DESCRIPTION: :  Order item code
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 35
+  FIELDS: Order Item Product Price
+  DESCRIPTION: :  Price of products without discount
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 36
+  FIELDS: Order Item Profit Ratio
+  DESCRIPTION: :  Order Item Profit Ratio
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 37
+  FIELDS: Order Item Quantity
+  DESCRIPTION: :  Number of products per order
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 38
+  FIELDS: Sales
+  DESCRIPTION: :  Value in sales
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 39
+  FIELDS: Order Item Total
+  DESCRIPTION: :  Total amount per order
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 40
+  FIELDS: Order Profit Per Order
+  DESCRIPTION: :  Order Profit Per Order
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 41
+  FIELDS: Order Region
+  DESCRIPTION: :  Region of the world where the order is delivered
+               :  Southeast Asia ,South Asia ,Oceania ,Eastern
+               Asia, West Asia , West of USA , US Center , West
+               Africa, Central Africa ,North Africa ,Western
+               Europe ,Northern , Caribbean , South America ,East
+               Africa ,Southern Europe , East of USA ,Canada
+               ,Southern Africa , Central Asia ,  Europe , Central
+               America, Eastern Europe , South of  USA
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 42
+  FIELDS: Order State
+  DESCRIPTION: :  State of the region where the order is delivered
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 43
+  FIELDS: Order Status
+  DESCRIPTION: :  Order Status : COMPLETE , PENDING , CLOSED ,
+               PENDING_PAYMENT ,CANCELED , PROCESSING
+               ,SUSPECTED_FRAUD ,ON_HOLD ,PAYMENT_REVIEW
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 44
+  FIELDS: Product Card Id
+  DESCRIPTION: :  Product code
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 45
+  FIELDS: Product Category Id
+  DESCRIPTION: :  Product category code
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 46
+  FIELDS: Product Description
+  DESCRIPTION: :  Product Description
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 47
+  FIELDS: Product Image
+  DESCRIPTION: :  Link of visit and purchase of the product
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 48
+  FIELDS: Product Name
+  DESCRIPTION: :  Product Name
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 49
+  FIELDS: Product Price
+  DESCRIPTION: :  Product Price
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 50
+  FIELDS: Product Status
+  DESCRIPTION: :  Status of the product stock :If it is 1 not
+               available , 0 the product is available
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 51
+  FIELDS: Shipping date (DateOrders)
+  DESCRIPTION: :  Exact date and time of shipment
+
+  ──────────────────────────────────────────────────────────────────
+  Entry 52
+  FIELDS: Shipping Mode
+  DESCRIPTION: :  The following shipping modes are presented :
+               Standard Class , First Class , Second Class , Same
+               Day
+
+======================================================================
+  EXPLORATION COMPLETE
+======================================================================
+  Next step : Review the output above carefully.
+  Then proceed to scripts/02_cleaning.py for data cleaning.

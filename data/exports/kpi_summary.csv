@@ -1,0 +1,20 @@
+metric_name,value,unit,grain,note
+total_rows,180519,rows,row,One row = one order line item in the dataset
+unique_order_count,65752,orders,order,Distinct Order Id values — not necessarily completed or delivered orders
+late_rows,98977,rows,row,Rows where Delivery Status == 'Late delivery'
+late_rate_pct,54.8291,%,row,late_rows / total_rows × 100
+ontime_early_rows,73788,rows,row,Rows where status is 'Advance shipping' or 'Shipping on time'
+ontime_early_rate_pct,40.8755,%,row,ontime_early_rows / total_rows × 100 (NOT calculated as 1 − late_rate)
+cancelled_rows,7754,rows,row,Rows where Delivery Status == 'Shipping canceled'
+cancelled_rate_pct,4.2954,%,row,cancelled_rows / total_rows × 100
+other_status_rows,0,rows,row,Rows with a status outside the four expected values (should be 0)
+coverage_check_pct,100.0,%,row,Sum of all four rate columns — should equal 100.0
+avg_delay_all_rows_days,0.5658,days,row,Mean delivery_delay_days across all rows (includes negatives for early)
+avg_delay_late_rows_days,1.6182,days,row,Mean delivery_delay_days for late rows only
+sales_row_level_sum,36784735.01,currency,row,sum(Sales) at row level — may include repeated values across line items
+sales_order_level_sum,UNAVAILABLE,currency,order,Order-level candidate (deduplicated by Order Id) — not a confirmed business total
+profit_row_level_sum,3966902.97,currency,row,sum(Order Profit Per Order) at row level
+profit_order_level_sum,UNAVAILABLE,currency,order,Order-level candidate (deduplicated by Order Id) — not a confirmed business total
+sales_on_late_rows,20126395.27,currency,row,Sales associated with late rows (row-level sum) — NOT lost revenue
+profit_on_late_rows,2140051.68,currency,row,Order Profit Per Order associated with late rows — row-level sum
+sales_on_late_rows_pct,54.714,%,row,sales_on_late_rows / sales_row_level_sum × 100

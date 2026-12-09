@@ -1,0 +1,198 @@
+======================================================================
+  Supply Chain Risk & Performance Analytics Dashboard
+  Stage 2 — Script 02: Data Cleaning & Validation
+  Run timestamp : 2026-10-30 10:39:04
+  Project root  : C:\Users\Dell\Desktop\Supply Chain Risk & Performance Dashboard
+======================================================================
+
+======================================================================
+  STEP 1 — LOAD & VALIDATE RAW DATA
+======================================================================
+  Loaded  : DataCoSupplyChainDataset.csv
+  Encoding: cp1252  ✓
+  Required key columns present with no missing values.  ✓
+  'Order Id' — 65,752 unique values, 0 missing.  ✓
+
+
+--- Dataset profile — before cleaning ---
+  Stage      : Before cleaning
+  Rows       : 180,519
+  Columns    : 53
+  Total NaN  : 336,209
+  Exact dupes: 0
+
+======================================================================
+  STEP 2 — COLUMN DROPS
+======================================================================
+  [DECISION] DROP 'Customer Fname'
+             PII — personal data excluded from analytical dataset.
+  [DECISION] DROP 'Customer Lname'
+             PII — personal data excluded from analytical dataset.
+  [DECISION] DROP 'Customer Email'
+             PII — personal data excluded from analytical dataset.
+  [DECISION] DROP 'Customer Password'
+             PII — personal data excluded from analytical dataset.
+  [DECISION] DROP 'Customer Street'
+             PII — personal data excluded from analytical dataset.
+  [DECISION] DROP 'Product Description'
+             100% missing (all 180,519 values are NaN). No analytical value;
+             dropping unconditionally.
+  [DECISION] DROP 'Order Zipcode'
+             86.24% missing. Only ~13.76% of rows carry a value, making this
+             column unreliable for any geographic analysis. Order Region,
+             Order Country, Order City, and Order State cover geographic
+             segmentation without this gap. Dropped from analytical dataset.
+  [DECISION] DROP 'Product Image'
+             Contains image URLs, not analytical data. No business metric
+             depends on this field. Dropped.
+
+  Columns dropped   : 8
+  Columns remaining : 45
+
+======================================================================
+  STEP 3 — DATE COLUMN CONVERSION
+======================================================================
+  'order date (DateOrders)'
+    Non-null before conversion : 180,519
+    Non-null after  conversion : 180,519
+    Newly unparseable → NaT    : 0
+    Result: All values parsed successfully.  ✓
+  'shipping date (DateOrders)'
+    Non-null before conversion : 180,519
+    Non-null after  conversion : 180,519
+    Newly unparseable → NaT    : 0
+    Result: All values parsed successfully.  ✓
+
+======================================================================
+  STEP 4 — DERIVED COLUMNS
+======================================================================
+  'delivery_delay_days' = 'Days for shipping (real)' − 'Days for shipment (scheduled)'
+  Positive → late | Zero → on time | Negative → early
+  Range: -2 to 4 days
+
+
+--- 'Delivery Status' — all observed values ---
+  Status Value                            Count        %
+  -----------------------------------  --------  -------
+  Late delivery                          98,977   54.83%
+  Advance shipping                       41,592   23.04%
+  Shipping on time                       32,196   17.84%
+  Shipping canceled                       7,754    4.30%
+
+--- 'is_late' flag — derivation summary ---
+  Definition: is_late = 1 when Delivery Status == 'Late delivery' exactly.
+  Cancelled shipments are NOT counted as late; reported separately below.
+
+  Category                                Count        %
+  -----------------------------------  --------  -------
+  Late delivery (is_late = 1)            98,977   54.83%
+  Shipping canceled (separate)            7,754    4.30%
+  Other statuses (not late/cancelled)    73,788   40.88%
+
+  Note: 'Shipping canceled' is flagged here for awareness.
+  It will be analysed as a distinct segment in scripts/03_risk_analysis.py.
+
+======================================================================
+  STEP 5 — TOLERATED MISSING VALUES
+======================================================================
+  These columns retain NaN values deliberately.
+  No rows are dropped. Reasons are documented below.
+
+  'Customer Zipcode'
+    Missing: 3 rows (0.002%)
+    Rationale: 3 rows missing (~0.002%). Retained for geographic
+    segmentation; missing values left as NaN and noted.
+
+
+======================================================================
+  STEP 6 — POST-CLEANING VALIDATION
+======================================================================
+
+--- Remaining missing values (retained columns only) ---
+  Column                                          Missing         %
+  ---------------------------------------------  --------  --------
+  Customer Zipcode                                      3    0.002%
+
+--- Final column list and dtypes ---
+  #     Column                                         dtype
+  ----  ---------------------------------------------  ---------------
+  1     Type                                           str
+  2     Days for shipping (real)                       int64
+  3     Days for shipment (scheduled)                  int64
+  4     Benefit per order                              float64
+  5     Sales per customer                             float64
+  6     Delivery Status                                str
+  7     Late_delivery_risk                             int64
+  8     Category Id                                    int64
+  9     Category Name                                  str
+  10    Customer City                                  str
+  11    Customer Country                               str
+  12    Customer Id                                    int64
+  13    Customer Segment                               str
+  14    Customer State                                 str
+  15    Customer Zipcode                               float64
+  16    Department Id                                  int64
+  17    Department Name                                str
+  18    Latitude                                       float64
+  19    Longitude                                      float64
+  20    Market                                         str
+  21    Order City                                     str
+  22    Order Country                                  str
+  23    Order Customer Id                              int64
+  24    order date (DateOrders)                        datetime64[us]
+  25    Order Id                                       int64
+  26    Order Item Cardprod Id                         int64
+  27    Order Item Discount                            float64
+  28    Order Item Discount Rate                       float64
+  29    Order Item Id                                  int64
+  30    Order Item Product Price                       float64
+  31    Order Item Profit Ratio                        float64
+  32    Order Item Quantity                            int64
+  33    Sales                                          float64
+  34    Order Item Total                               float64
+  35    Order Profit Per Order                         float64
+  36    Order Region                                   str
+  37    Order State                                    str
+  38    Order Status                                   str
+  39    Product Card Id                                int64
+  40    Product Category Id                            int64
+  41    Product Name                                   str
+  42    Product Price                                  float64
+  43    Product Status                                 int64
+  44    shipping date (DateOrders)                     datetime64[us]
+  45    Shipping Mode                                  str
+  46    delivery_delay_days                            int64
+  47    is_late                                        int64
+
+======================================================================
+  BEFORE / AFTER COMPARISON
+======================================================================
+
+--- Before cleaning ---
+  Stage      : Before cleaning
+  Rows       : 180,519
+  Columns    : 53
+  Total NaN  : 336,209
+  Exact dupes: 0
+
+--- After cleaning ---
+  Stage      : After cleaning
+  Rows       : 180,519
+  Columns    : 47
+  Total NaN  : 3
+  Exact dupes: 0
+
+======================================================================
+  SAVING OUTPUTS
+======================================================================
+
+  Cleaned dataset saved → C:\Users\Dell\Desktop\Supply Chain Risk & Performance Dashboard\data\processed\supply_chain_cleaned.csv
+  File size : 72.65 MB
+  Rows      : 180,519
+  Columns   : 47
+
+======================================================================
+  CLEANING COMPLETE
+======================================================================
+  The cleaned dataset is ready for SQL loading and KPI analysis.
+  Next step: scripts/03_risk_analysis.py

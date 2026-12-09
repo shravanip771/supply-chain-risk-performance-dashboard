@@ -1,0 +1,5 @@
+Shipping Mode,row_count,late_rows,late_rate_pct,ontime_early_rows,ontime_early_rate_pct,cancelled_rows,cancelled_rate_pct,avg_delay_all_rows_days,avg_delay_late_rows_days,sales_on_all_rows,sales_on_late_rows,profit_on_all_rows,profit_on_late_rows,meets_volume_threshold,late_rate_above_threshold,is_high_risk
+First Class,27814,26513,95.3225,0,0.0,1301,4.6775,1.0,1.0,5674369.76,5408068.56,643121.92,616596.73,True,True,True
+Second Class,35216,26987,76.6328,6819,19.3634,1410,4.0039,1.9908,2.4968,7145444.82,5477446.44,750308.17,564534.48,True,True,True
+Same Day,9737,4454,45.743,4839,49.697,444,4.5599,0.4783,1.0,1942528.56,876276.89,203018.43,84286.52,True,False,False
+Standard Class,107752,41023,38.0717,62130,57.6602,4599,4.2681,-0.0041,1.5068,22022391.88,8364603.38,2370454.45,874633.95,True,False,False
