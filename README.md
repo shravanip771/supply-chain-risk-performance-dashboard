@@ -1,4 +1,4 @@
-﻿# Supply Chain Risk & Performance Analytics Dashboard
+# Supply Chain Risk & Performance Analytics Dashboard
 
 An end-to-end supply chain analytics project analyzing the **DataCo SMART Supply Chain** dataset using **Python** and **Power BI** to measure delivery performance, identify high-risk shipping segments, and quantify financial exposure across late shipments.
 
@@ -90,6 +90,14 @@ From `data/exports/kpi_summary.csv` and `reports/risk_analysis_report.txt` (row-
 
 ---
 
+## Power BI Dashboard
+
+> **Status: Work in Progress** — `powerbi/Supply_Chain_Performance_Dashboard.pbix` is currently an initial template / work-in-progress. The final interactive dashboard visuals and screenshots (`reports/screenshots/`) will be updated soon.
+
+To inspect the current workbook locally, open `powerbi/Supply_Chain_Performance_Dashboard.pbix` in **Power BI Desktop** (built on the aggregated CSV outputs in `data/exports/`).
+
+---
+
 ## Setup & Reproduction
 
 ```bash
@@ -111,8 +119,6 @@ python scripts/01_exploration.py
 python scripts/02_cleaning.py
 python scripts/03_risk_analysis.py
 ```
-
-Open `powerbi/Supply_Chain_Performance_Dashboard.pbix` in **Power BI Desktop** to explore the interactive dashboard.
 
 ---
 
